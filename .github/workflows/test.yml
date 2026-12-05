@@ -1,0 +1,22 @@
+name: Test Video
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install edge-tts
+      - run: python make_video.py
+      - run: |
+          mkdir -p output
+          mv test.mp4 output/test.mp4
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add output/test.mp4
+          git commit -m "test video"
+          git push
